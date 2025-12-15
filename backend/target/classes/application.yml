@@ -1,0 +1,64 @@
+server:
+  port: 8080
+  compression:
+    enabled: true
+    mime-types: application/json,text/plain
+
+spring:
+  application:
+    name: audio-transcription-service
+  
+  # WebFlux configuration
+  webflux:
+    base-path: /api
+  
+  # CORS configuration
+  web:
+    cors:
+      allowed-origins: "*"
+      allowed-methods: "*"
+      allowed-headers: "*"
+      max-age: 3600
+
+# Gemini API configuration
+gemini:
+  api:
+    key: ${GEMINI_API_KEY:your-api-key-here}
+    endpoint: https://generativelanguage.googleapis.com/v1beta
+    model: gemini-pro
+    timeout: 30000
+    max-retries: 3
+
+# Audio processing configuration
+audio:
+  chunk-size: 4096
+  sample-rate: 16000
+  channels: 1
+  encoding: LINEAR16
+  
+# WebSocket configuration
+websocket:
+  max-sessions: 100
+  max-message-size: 65536
+  idle-timeout: 300000
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.prepxl.audio: DEBUG
+    org.springframework.web: INFO
+    reactor.netty: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Management endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
